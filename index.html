@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROGRAM — Offline Ders Planı ve Hedef Takibi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>PROGRAM</h1>
+        <p class="subtitle">Geçmiş, Bugün / Gelecek Planı, Hedefler ve Gerçekleşme Kontrolü</p>
+      </div>
+      <div class="row">
+        <span class="badge">● %100 Offline (localStorage)</span>
+        <button id="exportBtn" type="button">JSON Dışa Aktar</button>
+        <button id="importBtn" type="button">JSON İçe Aktar</button>
+        <input type="file" id="importFile" accept=".json" hidden />
+      </div>
+    </header>
+
+    <section class="grid-3">
+      <div class="card">
+        <div class="stat-label">Geçmiş 1 Gün (Bugün)</div>
+        <div class="stat-value" id="stat1d">0 dk</div>
+        <div class="stat-label" id="goal1dText">Hedef: 90 dk (%0)</div>
+        <div class="progress-bar"><div class="progress-fill" id="bar1d" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Geçmiş 7 Gün (Haftalık)</div>
+        <div class="stat-value" id="stat7d">0 dk</div>
+        <div class="stat-label" id="goal7dText">Hedef: 630 dk (%0)</div>
+        <div class="progress-bar"><div class="progress-fill" id="bar7d" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Geçmiş 30 Gün (Aylık)</div>
+        <div class="stat-value" id="stat30d">0 dk</div>
+        <div class="stat-label" id="goal30dText">Hedef: 2700 dk (%0)</div>
+        <div class="progress-bar"><div class="progress-fill" id="bar30d" style="width:0%"></div></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Odak Zamanlayıcı</h2>
+        <div class="row row-center" style="margin-bottom:8px;">
+          <button class="small" type="button" data-preset="45">45 dk</button>
+          <button class="small" type="button" data-preset="25">25 dk</button>
+          <button class="small" type="button" data-preset="15">15 dk</button>
+          <input type="number" id="customMin" min="1" max="240" value="45" style="width:72px;" />
+          <button class="small" type="button" id="setCustomBtn">Ayarla</button>
+        </div>
+        <div class="timer-display" id="timerDisplay">45:00</div>
+        <div class="row row-center" style="margin-bottom:10px;">
+          <input type="text" id="timerLesson" placeholder="Ders (örn: Matematik)" style="flex:1; min-width:120px;" />
+          <input type="text" id="timerTopic" placeholder="Konu (örn: Türev)" style="flex:1; min-width:120px;" />
+        </div>
+        <div class="row row-center">
+          <button class="primary" type="button" id="startPauseBtn">Başlat</button>
+          <button type="button" id="resetTimerBtn">Sıfırla</button>
+          <button class="success" type="button" id="finishTimerBtn">Bitir ve Kaydet</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Hedef ve Yeni Kayıt Ekle</h2>
+        <div class="row" style="margin-bottom:12px;">
+          <label for="dailyGoalInput" class="stat-label">Günlük Hedef (dk):</label>
+          <input type="number" id="dailyGoalInput" min="10" max="720" step="5" style="width:90px;" />
+          <button class="small" type="button" id="saveGoalBtn">Hedefi Güncelle</button>
+        </div>
+        <form id="addForm" class="form-grid">
+          <input type="text" id="lessonInput" placeholder="Ders adı" required />
+          <input type="text" id="topicInput" placeholder="Konu" required />
+          <input type="number" id="minutesInput" min="1" max="600" value="45" placeholder="Dakika" required />
+          <input type="date" id="dateInput" required />
+          <select id="statusInput">
+            <option value="planned">Planlandı (Gelecek/Bugün)</option>
+            <option value="completed">Tamamlandı</option>
+          </select>
+          <button type="submit" class="primary">Ekle</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+        <h2>Ders Bazlı Süre Dağılımı ve Gerçekleşme</h2>
+        <div class="tabs" style="margin-bottom: 0;">
+          <button class="tab active" type="button" data-summary-range="7">7 Gün</button>
+          <button class="tab" type="button" data-summary-range="1">Bugün</button>
+          <button class="tab" type="button" data-summary-range="30">30 Gün</button>
+          <button class="tab" type="button" data-summary-range="all">Tümü</button>
+        </div>
+      </div>
+      <div class="list" id="subjectSummaryList"></div>
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" type="button" data-filter="all">Tümü</button>
+        <button class="tab" type="button" data-filter="today">Bugün</button>
+        <button class="tab" type="button" data-filter="future">Gelecek Planlar</button>
+        <button class="tab" type="button" data-filter="past">Geçmiş Kayıtlar</button>
+      </div>
+      <div class="list" id="sessionList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
